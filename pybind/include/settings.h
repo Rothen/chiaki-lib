@@ -90,6 +90,7 @@ class Settings
         RumbleHapticsIntensity rumbleHapticsIntensity;
         bool buttonsByPosition;
         bool startMicUnmuted;
+        bool keyboardEnabled;
         float hapticOverride;
         ChiakiVideoResolutionPreset resolutionLocalPS4;
         ChiakiVideoResolutionPreset resolutionRemotePS4;
@@ -165,6 +166,12 @@ class Settings
 
         bool GetStartMicUnmuted() const { return startMicUnmuted; }
         void SetStartMicUnmuted(bool startMicUnmuted) { this->startMicUnmuted = startMicUnmuted; }
+
+        bool GetKeyboardEnabled() const { return keyboardEnabled; }
+        // Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,
+        // the console greys its keyboard out and it can't be used with the controller. Defaults to False;
+        // applies to sessions created afterwards (ChiakiPySession.keyboard_set_enabled() switches a running one).
+        void SetKeyboardEnabled(bool keyboardEnabled) { this->keyboardEnabled = keyboardEnabled; }
 
         float GetHapticOverride() const { return hapticOverride; }
         void SetHapticOverride(float hapticOverride) { this->hapticOverride = hapticOverride; }

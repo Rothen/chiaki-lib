@@ -278,6 +278,15 @@ class Settings:
     def set_start_mic_unmuted(self, start_mic_unmuted: bool) -> None:
         pass
 
+    def get_keyboard_enabled(self) -> bool:
+        pass
+    def set_keyboard_enabled(self, keyboard_enabled: bool) -> None:
+        """ Type into the console's on-screen keyboard with ChiakiPySession.keyboard_set_text(). While enabled,
+         the console greys its keyboard out and it can't be used with the controller. Defaults to False;
+         applies to sessions created afterwards (ChiakiPySession.keyboard_set_enabled() switches a running one).
+        """
+        pass
+
     def get_haptic_override(self) -> float:
         pass
     def set_haptic_override(self, haptic_override: float) -> None:
@@ -1069,6 +1078,21 @@ class ChiakiPySession:
         """ Set the orientation as a unit quaternion (x, y, z, w) (at rest: 0, 0, 0, 1)."""
         pass
 
+
+    def keyboard_set_enabled(self, enabled: bool) -> None:
+        """ Switch Settings.set_keyboard_enabled() during the session, also while the keyboard is open. Text that
+         was set stays there.
+        """
+        pass
+    def keyboard_set_text(self, text: str) -> None:
+        """ Set the text of the console's open on-screen keyboard, replacing what is there. Needs the keyboard enabled, see keyboard_set_enabled()."""
+        pass
+    def keyboard_accept(self) -> None:
+        """ Confirm the text and close the console's on-screen keyboard."""
+        pass
+    def keyboard_reject(self) -> None:
+        """ Close the console's on-screen keyboard without confirming the text."""
+        pass
 
     def send_feedback_state(self) -> None:
         """ Send the current controller state to the console. The press_*/release_*/set_* methods do this themselves."""

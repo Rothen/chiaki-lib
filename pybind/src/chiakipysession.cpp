@@ -140,7 +140,7 @@ ChiakiPySessionConnectInfo::ChiakiPySessionConnectInfo(
     this->fullscreen = fullscreen;
     this->zoom = zoom;
     this->stretch = stretch;
-    this->enable_keyboard = false; // TODO: from settings
+    this->enable_keyboard = settings->GetKeyboardEnabled();
     this->enable_dualsense = true;
     this->rumble_haptics_intensity = settings->GetRumbleHapticsIntensity();
     this->buttons_by_pos = settings->GetButtonsByPosition();
@@ -272,7 +272,7 @@ ChiakiPySession::ChiakiPySession(const ChiakiPySessionConnectInfo &connect_info)
     chiaki_connect_info.host = connect_info.host.c_str();
     chiaki_connect_info.video_profile = connect_info.video_profile;
     chiaki_connect_info.video_profile_auto_downgrade = true;
-    chiaki_connect_info.enable_keyboard = false;
+    chiaki_connect_info.enable_keyboard = connect_info.enable_keyboard;
     chiaki_connect_info.enable_dualsense = connect_info.enable_dualsense;
     chiaki_connect_info.packet_loss_max = connect_info.packet_loss_max;
     chiaki_connect_info.auto_regist = connect_info.auto_regist;
@@ -479,6 +479,20 @@ void ChiakiPySession::SetLoginPIN(const std::string &pin)
     GilReleaseIfHeld release;
     std::vector<uint8_t> data(pin.begin(), pin.end());
     chiaki_session_set_login_pin(&session, (const uint8_t *)data.data(), data.size());
+}
+
+void ChiakiPySession::keyboardSetEnabled(bool enabled)
+{
+    GilReleaseIfHeld release;
+    // The same messages (and signature) chiaki-ng sends at the start of a session with enable_keyboard; it has
+    // no function for later. chiaki_ctrl_send_message() queues them, so any thread may call this.
+    if (enabled)
+    {
+        const uint8_t signature[0x10] = {0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x05, 0xAE};
+        chiaki_ctrl_send_message(&session.ctrl, 0xd, signature, sizeof(signature)); // CTRL_MESSAGE_TYPE_KEYBOARD_ENABLE
+    }
+    const uint8_t toggle = enabled ? 1 : 0;
+    chiaki_ctrl_send_message(&session.ctrl, 0x20, &toggle, 1); // CTRL_MESSAGE_TYPE_KEYBOARD_ENABLE_TOGGLE
 }
 
 void ChiakiPySession::GoHome()

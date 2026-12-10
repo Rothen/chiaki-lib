@@ -277,6 +277,18 @@ void py_init_session(py::module_ &m)
             &ChiakiPySession::setOrientation,
             py::arg("x"), py::arg("y"), py::arg("z"), py::arg("w"),
             "Set the orientation as a unit quaternion (x, y, z, w) (at rest: 0, 0, 0, 1).")
+        .def("keyboard_set_enabled",
+            &ChiakiPySession::keyboardSetEnabled,
+            py::arg("enabled"),
+            " Switch Settings.set_keyboard_enabled() during the session, also while the keyboard is open. Text that\n was set stays there.")
+        .def("keyboard_set_text",
+            &ChiakiPySession::keyboardSetText,
+            py::arg("text"),
+            "Set the text of the console's open on-screen keyboard, replacing what is there. Needs the keyboard enabled, see keyboard_set_enabled().")
+        .def("keyboard_accept",
+            &ChiakiPySession::keyboardAccept, "Confirm the text and close the console's on-screen keyboard.")
+        .def("keyboard_reject",
+            &ChiakiPySession::keyboardReject, "Close the console's on-screen keyboard without confirming the text.")
         .def("send_feedback_state",
             &ChiakiPySession::SendFeedbackState, "Send the current controller state to the console. The press_*/release_*/set_* methods do this themselves.")
         ;
